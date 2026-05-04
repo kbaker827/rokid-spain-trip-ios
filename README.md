@@ -1,5 +1,11 @@
 # Rokid Spain Trip Translator iOS
 
+
+> **🔵 Connectivity Update — May 2025**
+> The glasses connection has been migrated from **raw TCP sockets** to
+> **Bluetooth via the Rokid AI glasses SDK** (`pod 'RokidSDK' ~> 1.10.2`).
+> No Wi-Fi port forwarding is needed. See **SDK Setup** below.
+
 iOS companion app for real-time Spanish/Italian ↔ English translation using Rokid AR glasses.
 
 Converted from the Android original. Uses SFSpeechRecognizer + Apple Translation.framework + Gemini API instead of Android-specific ML Kit and Gemini SDK.
