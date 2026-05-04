@@ -17,7 +17,7 @@ Converted from the Android original. Uses SFSpeechRecognizer + Apple Translation
   - **Apple Translation.framework** (iOS 17.4+, on-device, offline) — fast local pass
   - **Gemini 2.0 Flash** (cloud, higher quality) — runs in parallel when API key is set
 - **Language auto-detection**: NLLanguageRecognizer (native) with heuristic fallback — detects Spanish, Italian, or English and translates to the other language in the selected pair.
-- **Glasses display**: TCP server on port 8084 pushes JSON translation events to connected Rokid glasses.
+- **Glasses display**: Bluetooth/RokidSDK sends JSON translation events to connected Rokid glasses.
 - **History**: All translations shown in reverse-chronological card list on the phone.
 
 ## Android → iOS mapping
@@ -28,7 +28,7 @@ Converted from the Android original. Uses SFSpeechRecognizer + Apple Translation
 | `MLKitTranslator` | `AppleTranslator` (Translation.framework, iOS 17.4+) |
 | `GeminiTranslator` (Android SDK) | `GeminiTranslator` (REST API via URLSession) |
 | `LanguageDetector` | `LanguageDetector` (NLLanguageRecognizer + heuristics) |
-| `BluetoothSppManager` | `GlassesServer` (NWListener TCP :8084) |
+| `BluetoothSppManager` | `GlassesServer` (RokidSDK) |
 | `SettingsRepository` | `SettingsStore` (UserDefaults) |
 
 ## SDK Setup
@@ -54,14 +54,14 @@ The only thing left for each app is filling in the three credential constants (`
 
 ## Setup
 
-1. Open `RokidTranslator.xcodeproj` in Xcode 15+.
+1. Open `RokidTranslator.xcworkspace` in Xcode 15+ (after running `pod install`) 15+.
 2. Set your team in Signing & Capabilities.
 3. Build and run on an iPhone (iOS 17+).
 4. Tap the gear icon → configure language pair and optional Gemini API key.
 5. Tap the mic button to start listening.
 6. Point Rokid glasses at `<phone-ip>:8084` to receive translated text.
 
-## Glasses protocol (TCP :8084)
+## Data sent to the glasses
 
 Each message is a JSON object followed by `\n`:
 
